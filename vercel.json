@@ -1,0 +1,6 @@
+{
+  "$schema": "https://vercel.com/vercel.json",
+  "framework": "hugo",
+  "buildCommand": "hugo --minify",
+  "outputDirectory": "public"
+}
