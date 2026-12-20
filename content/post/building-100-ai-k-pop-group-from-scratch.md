@@ -6,11 +6,18 @@ draft: false
 
 Most virtual idols still rely on human session vocalists, motion-capture actors, or heavy diffusion video pipelines. With NEXIS-4, I wanted to see what happens when you strip out human performers entirely and build every layer of the stack—audio synthesis, synthetic vocal identity, and vector motion visuals—from first principles.
 
-Instead of wrapping off-the-shelf consumer generators, **[NEXIS-4](https://nexis4.rmaa.pk)** acts as a showcase for four custom underlying systems built to run lean and deterministic:
+Instead of wrapping off-the-shelf consumer generators, **[NEXIS-4](https://nexis4.rmaa.pk)** acts as a showcase for four custom underlying systems built to run lean and deterministic.
 
 ## 1. The Group and Debut (Zero-Day Resonance)
 
-NEXIS-4 is a four-member virtual girl group—Kaiya (01 / N4), Lumen (02 / N4), Sola (03 / N4), and Vexa (04 / N4)—launched with the debut single "Zero-Day Resonance (0-DAY)". Everything from the vocal tracks and arrangement to the character visuals was generated synthetically with zero human performers.
+NEXIS-4 is a four-member virtual girl group launched with the debut single "Zero-Day Resonance (0-DAY)". Everything from the vocal tracks and arrangement to the character visuals was generated synthetically with zero human performers.
+
+| Member | ID |
+|---|---|
+| Kaiya | 01 / N4 |
+| Lumen | 02 / N4 |
+| Sola | 03 / N4 |
+| Vexa | 04 / N4 |
 
 ## 2. MusicAI: Harmonic Codebooks and Acoustic Retrieval
 
@@ -22,7 +29,9 @@ A four-member group needs four distinct vocal timbres that stay consistent acros
 
 ## 4. VectorVision: Timed Vector Sequences Instead of Heavy Raster Video
 
-Rendering high-framerate dance and performance visuals with pixel-level video models is compute-heavy and prone to temporal drift. VectorVision (RMAAPK/VectorVision) defines custom geometric formats for vector stills (`.svgc`) and timed sequences of vector scenes (`.svgv`), pairing compact boundary loops and displacement vectors with a lightweight 0.5B foundation model to drive clean motion. (Alongside the media stack, the broader ecosystem also includes CallSDK, a custom `.ccc` codec built for low-latency voice pipelines.)
+Rendering high-framerate dance and performance visuals with pixel-level video models is compute-heavy and prone to temporal drift. VectorVision (RMAAPK/VectorVision) defines custom geometric formats for vector stills (`.svgc`) and timed sequences of vector scenes (`.svgv`), pairing compact boundary loops and displacement vectors with a lightweight 0.5B foundation model to drive clean motion.
+
+Alongside the media stack, the broader ecosystem also includes **CallSDK**, a custom `.ccc` codec built for low-latency voice pipelines.
 
 ## Why Build It This Way?
 

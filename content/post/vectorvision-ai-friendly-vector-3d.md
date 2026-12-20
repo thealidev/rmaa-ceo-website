@@ -8,9 +8,11 @@ VectorVision (VectorVisionOrg/VectorVision) is a C++20 reference binary format a
 
 ## Formats in the Repo
 
-- **`.svgc` (still scenes)**: Reference binary format for vector-only still scenes.
-- **`.svgv` (timestamped vector-frame sequences)**: Stores vector-frame sequences. The v1 reference codec writes full scenes per frame. Temporal delta coding is future work; `--experimental-residual` in `svgv_bench` is benchmark-only and never enters the core bitstream.
-- **`.stpx` (STEP-derived 3D)**: Early-stage format aimed at preserving mathematical/logical geometry alongside color and rigging without requiring triangle meshes as the canonical representation. Current code checks the fixed header signature (`53 54 50 58 0D 0A 1A 0A`) while the geometry payload and rigging model are still being designed (STPX_FORMAT.md).
+| Format | Description |
+|---|---|
+| **`.svgc`** | Reference binary format for vector-only still scenes. |
+| **`.svgv`** | Timestamped vector-frame sequences. The v1 reference codec writes full scenes per frame; temporal delta coding is future work. |
+| **`.stpx`** | STEP-derived 3D. Early-stage format aimed at preserving mathematical/logical geometry alongside color and rigging without requiring triangle meshes as the canonical representation. |
 
 ## Current Status (Honest Baseline)
 
@@ -33,4 +35,9 @@ ctest --test-dir build --output-on-failure
 ./build/svgv_bench --experimental-residual --csv build/benchmark-residual.csv
 ```
 
-Licensed under MIT (VectorVisionOrg/VectorVision). Feedback, critiques, and ideas on the format specs (FORMAT.md, LOGIC_V0.md, STPX_FORMAT.md) are welcome.
+## Links
+
+- GitHub: [VectorVisionOrg/VectorVision](https://github.com/VectorVisionOrg/VectorVision)
+- Format specs: `FORMAT.md`, `LOGIC_V0.md`, `STPX_FORMAT.md`
+
+Licensed under MIT (VectorVisionOrg/VectorVision). Feedback, critiques, and ideas on the format specs are welcome.
