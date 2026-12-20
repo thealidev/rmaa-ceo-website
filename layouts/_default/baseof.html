@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h1>
+      <nav><a href="/post/">Archive</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {{ block "content" . }}{{ end }}
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; {{ now.Year }} RMAA Holdings — CEO Blog. Built with Hugo.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{{ define "content" }}
+<article class="post-list">
+  {{ range .Paginator.Pages }}
+  <div class="post-card">
+    <time class="post-date">{{ .Date.Format "January 2, 2006" }}</time>
+    <h2 class="post-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+    {{ if .Description }}<p class="post-excerpt">{{ .Description }}</p>{{ end }}
+  </div>
+  {{ end }}
+</article>
+{{ if gt .Paginator.TotalPages 1 }}
+<nav class="pagination">
+  {{ if .Paginator.HasPrev }}<a href="{{ .Paginator.Prev.URL | relURL }}">← Newer</a>{{ end }}
+  {{ if .Paginator.HasNext }}<a href="{{ .Paginator.Next.URL | relURL }}">Older →</a>{{ end }}
+</nav>
+{{ end }}
+{{ end }}

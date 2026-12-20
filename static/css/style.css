@@ -1,0 +1,112 @@
+:root {
+  --background: #f9f9f7;
+  --foreground: #111;
+  --accent: #000;
+  --link: #000;
+  --border: #ddd;
+  --muted: #666;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.65;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 0;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.site-header h1 a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.site-nav a:hover { color: var(--accent); }
+
+.site-main { padding: 2rem 0 4rem; }
+
+.post-card {
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 0;
+}
+
+.post-card:first-child { padding-top: 0; }
+
+.post-date {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.post-card h2 { margin: 0.35rem 0 0.5rem; }
+
+.post-card h2 a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.post-card h2 a:hover { text-decoration: underline; }
+
+.post-excerpt { color: var(--muted); margin: 0; }
+
+.post-single .post-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.post-single h1 { margin: 0 0 0.25rem; }
+
+.post-content img { max-width: 100%; height: auto; }
+
+.post-content pre {
+  background: #111;
+  color: #eee;
+  padding: 1rem;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.post-content code { font-family: 'SF Mono', monospace; }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.pagination { display: flex; justify-content: space-between; margin-top: 1.5rem; }

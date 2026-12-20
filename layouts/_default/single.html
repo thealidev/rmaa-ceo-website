@@ -1,0 +1,20 @@
+{{ define "content" }}
+<article class="post-single">
+  <header class="post-header">
+    <h1>{{ .Title }}</h1>
+    <time class="post-date" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 2, 2006" }}</time>
+  </header>
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+  {{ with .Params.description }}
+  <p class="post-description">{{ . }}</p>
+  {{ end }}
+  {{ if .Next }}
+  <a href="{{ .Next.Permalink }}" class="post-nav newer">Newer post →</a>
+  {{ end }}
+  {{ if .Prev }}
+  <a href="{{ .Prev.Permalink }}" class="post-nav older">← Older post</a>
+  {{ end }}
+</article>
+{{ end }}

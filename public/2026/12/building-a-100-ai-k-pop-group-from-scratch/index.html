@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building a 100% AI K-Pop Group From Scratch | RMAA Holdings — CEO Blog</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1><a href="/">RMAA Holdings — CEO Blog</a></h1>
+      <nav><a href="/post/">Archive</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<article class="post-single">
+  <header class="post-header">
+    <h1>Building a 100% AI K-Pop Group From Scratch</h1>
+    <time class="post-date" datetime="2026-12-10T15:41:00-08:00">December 10, 2026</time>
+  </header>
+  <div class="post-content">
+    <p>Most virtual idols still rely on human session vocalists, motion-capture actors, or heavy diffusion video pipelines. With NEXIS-4, I wanted to see what happens when you strip out human performers entirely and build every layer of the stack—audio synthesis, synthetic vocal identity, and vector motion visuals—from first principles.</p>
+<p>Instead of wrapping off-the-shelf consumer generators, <strong><a href="https://nexis4.rmaa.pk">NEXIS-4</a></strong> acts as a showcase for four custom underlying systems built to run lean and deterministic:</p>
+<h2 id="1-the-group-and-debut-zero-day-resonance">1. The Group and Debut (Zero-Day Resonance)</h2>
+<p>NEXIS-4 is a four-member virtual girl group—Kaiya (01 / N4), Lumen (02 / N4), Sola (03 / N4), and Vexa (04 / N4)—launched with the debut single &ldquo;Zero-Day Resonance (0-DAY)&rdquo;. Everything from the vocal tracks and arrangement to the character visuals was generated synthetically with zero human performers.</p>
+<h2 id="2-musicai-harmonic-codebooks-and-acoustic-retrieval">2. MusicAI: Harmonic Codebooks and Acoustic Retrieval</h2>
+<p>Rather than relying purely on end-to-end black-box audio diffusion, MusicAI uses harmonic codebooks and acoustic retrieval to synthesize and refine sound. By indexing pre-computed cyclic harmonic state matrices (<code>matrix_1500</code>) alongside linear STFT grids, the audio layer can retrieve, graft, and refine harmonic structure deterministically instead of re-generating every frame from noise.</p>
+<h2 id="3-voicebanksdk-synthetic-vocal-identities-without-donors">3. VoiceBankSDK: Synthetic Vocal Identities Without Donors</h2>
+<p>A four-member group needs four distinct vocal timbres that stay consistent across tracks. VoiceBankSDK (RMAAPK/VoiceBankSDK) packages compact <code>.bin</code> vocal identity archives engineered without human vocal donors, giving each member a repeatable vocal profile.</p>
+<h2 id="4-vectorvision-timed-vector-sequences-instead-of-heavy-raster-video">4. VectorVision: Timed Vector Sequences Instead of Heavy Raster Video</h2>
+<p>Rendering high-framerate dance and performance visuals with pixel-level video models is compute-heavy and prone to temporal drift. VectorVision (RMAAPK/VectorVision) defines custom geometric formats for vector stills (<code>.svgc</code>) and timed sequences of vector scenes (<code>.svgv</code>), pairing compact boundary loops and displacement vectors with a lightweight 0.5B foundation model to drive clean motion. (Alongside the media stack, the broader ecosystem also includes CallSDK, a custom <code>.ccc</code> codec built for low-latency voice pipelines.)</p>
+<h2 id="why-build-it-this-way">Why Build It This Way?</h2>
+<p>Keeping the representation compact—pre-computed harmonic matrices, donor-free <code>.bin</code> voice banks, and vector scene sequences—means the entire pipeline stays inspectable, modular, and cheap to run compared to brute-force GPU rendering.</p>
+<p>You can explore the members, debut release, and project links at <strong><a href="https://nexis4.rmaa.pk">nexis4.rmaa.pk</a></strong>.</p>
+
+  </div>
+  
+  
+  <a href="https://ceo.rmaa.pk/2026/12/vectorvision-ai-friendly-vector-3d-scene-formats-in-c-20/" class="post-nav newer">Newer post →</a>
+  
+  
+</article>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 RMAA Holdings — CEO Blog. Built with Hugo.</p>
+    </div>
+  </footer>
+</body>
+</html>

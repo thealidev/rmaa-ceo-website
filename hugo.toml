@@ -1,0 +1,24 @@
+baseURL = 'https://ceo.rmaa.pk/'
+title = 'RMAA Holdings — CEO Blog'
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
+theme = ''
+disableKinds = ['taxonomy', 'term']
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[permalinks]
+post = '/:year/:month/:slug/'
+
+[menu]
+
+[[menu.main]]
+name = 'Home'
+url = '/'
+weight = 1
+
+[[menu.main]]
+name = 'Archive'
+url = '/post/'
+weight = 2

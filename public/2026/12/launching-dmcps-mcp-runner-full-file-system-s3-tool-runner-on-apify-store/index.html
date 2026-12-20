@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Launching DMCPS MCP Runner — Full File System &amp; S3 Tool Runner on Apify Store | RMAA Holdings — CEO Blog</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1><a href="/">RMAA Holdings — CEO Blog</a></h1>
+      <nav><a href="/post/">Archive</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+<article class="post-single">
+  <header class="post-header">
+    <h1>Launching DMCPS MCP Runner — Full File System &amp; S3 Tool Runner on Apify Store</h1>
+    <time class="post-date" datetime="2026-12-14T18:53:00-08:00">December 14, 2026</time>
+  </header>
+  <div class="post-content">
+    <h1 id="-dmcps-mcp-runner-is-now-live-on-the-apify-store">🚀 DMCPS MCP Runner is now live on the Apify Store!</h1>
+<p>We&rsquo;re excited to announce the launch of <strong>DMCPS MCP Runner</strong>, our new Apify Actor that wraps <strong>DMCPS</strong> (Docker Model Context Protocol Secured) — a C++20 MCP server — into a production-ready, pay-per-event actor for AI agents and phone apps.</p>
+<h2 id="what-it-does">What it does</h2>
+<p>DMCPS MCP Runner gives AI agents and mobile applications bounded, container-isolated access to 25+ classic local PC tools — no raw shell, terminal, or Python required on the client side. Perfect for phone apps and AI agents (Unsloth Studio, Cline, Cursor, etc.) that need file system and S3 operations without direct system access.</p>
+<h2 id="25-supported-tools">25+ Supported Tools</h2>
+<h3 id="local-file-system-17-tools">Local File System (17 tools)</h3>
+<ul>
+<li><code>read_file</code> — Read UTF-8 text from a file</li>
+<li><code>write_file</code> — Write UTF-8 text to a file</li>
+<li><code>append_file</code> — Append content to a file</li>
+<li><code>delete_file</code> — Delete a file</li>
+<li><code>file_exists</code> — Check if a file/directory exists</li>
+<li><code>list_directory</code> — List directory contents</li>
+<li><code>create_directory</code> — Create a directory</li>
+<li><code>delete_directory</code> — Delete a directory recursively</li>
+<li><code>move_file</code> — Move/rename a file</li>
+<li><code>copy_file</code> — Copy a file</li>
+<li><code>search_files</code> — Search files by pattern</li>
+<li><code>get_file_metadata</code> — Get file size, timestamps, permissions</li>
+<li><code>read_csv</code> — Read CSV with headers</li>
+<li><code>read_json</code> — Read and parse JSON</li>
+<li><code>write_json</code> — Write JSON with formatting</li>
+<li><code>zip_directory</code> — Zip a directory</li>
+<li><code>unzip_file</code> — Unzip a file</li>
+</ul>
+<h3 id="shell-1-tool">Shell (1 tool)</h3>
+<ul>
+<li><code>run_shell_command</code> — Bounded shell command (30s timeout / 64 KiB output cap)</li>
+</ul>
+<h3 id="s3-cluster-via-rclone-9-tools">S3 Cluster via rclone (9 tools)</h3>
+<ul>
+<li><code>s3_write</code> — Write a file to S3</li>
+<li><code>s3_read</code> — Read a file from S3</li>
+<li><code>s3_list</code> — List S3 bucket contents</li>
+<li><code>s3_edit</code> — Edit/append a file on S3</li>
+<li><code>s3_delete</code> — Delete a file from S3</li>
+<li><code>s3_move</code> — Move a file on S3</li>
+<li><code>s3_copy</code> — Copy a file on S3</li>
+<li><code>s3_file_exists</code> — Check if a file exists on S3</li>
+<li><code>s3_get_metadata</code> — Get S3 object metadata</li>
+</ul>
+<h2 id="security-first-design">Security-First Design</h2>
+<ul>
+<li><strong>Container isolation</strong>: Runs as UID 10001 in a read-only root filesystem with all capabilities dropped and <code>no-new-privileges</code></li>
+<li><strong>Ephemeral workspace</strong>: Each run gets a clean <code>/workspace/run</code> directory — no state persists across runs</li>
+<li><strong>Path traversal protection</strong>: All file paths are resolved within the approved workspace</li>
+<li><strong>Write disabled by default</strong>: Must be explicitly enabled via <code>allowWrite</code></li>
+<li><strong>Bounded execution</strong>: 30s timeout and 64 KiB output cap per tool call</li>
+<li><strong>Secret handling</strong>: S3 credentials and MCP API key passed as Apify secret inputs</li>
+</ul>
+<h2 id="built-on-debian-trixie-apt-based">Built on Debian Trixie (apt-based)</h2>
+<p>The actor runs on a full Debian trixie container (not slim), with all packages installed via <code>apt-get</code> — agent-friendly and transparent. rclone is bundled for S3 cluster support.</p>
+<h2 id="monetization-pay-per-event">Monetization: Pay-Per-Event</h2>
+<p>One billable event per tool call executed. Pricing is set to &ldquo;Pay for usage&rdquo; on the Apify Store — you only pay for what you use.</p>
+<h2 id="get-started">Get Started</h2>
+<ul>
+<li><strong>Actor</strong>: <a href="https://apify.com/rmaapk/dmcps-mcp-runner">rmaapk/dmcps-mcp-runner</a></li>
+<li><strong>Console</strong>: <a href="https://console.apify.com/actors/lXMeuaCMBwmqT3A31">console.apify.com/actors/lXMeuaCMBwmqT3A31</a></li>
+</ul>
+<h3 id="example-input">Example Input</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;tools&#34;</span>: [
+</span></span><span style="display:flex;"><span>    {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;tool&#34;</span>: <span style="color:#e6db74">&#34;list_directory&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;arguments&#34;</span>: { <span style="color:#f92672">&#34;dirPath&#34;</span>: <span style="color:#e6db74">&#34;/workspace/run&#34;</span> }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  ],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;workspacePath&#34;</span>: <span style="color:#e6db74">&#34;/workspace/run&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;allowWrite&#34;</span>: <span style="color:#66d9ef">false</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;billPerEvent&#34;</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="about-rmaa-holdings">About RMAA Holdings</h2>
+<p>RMAA Holdings builds AI agent infrastructure and developer tools. DMCPS is MIT-licensed; this actor wrapper monetizes managed/hosted execution on Apify.</p>
+<p>Built with ❤️ by <strong>Muhammad Ali, CEO of RMAA Holdings</strong></p>
+
+  </div>
+  
+  
+  
+  <a href="https://ceo.rmaa.pk/2026/12/dotnxs-.nxs-single-file-llm-dataset-archive-in-c-17--python/" class="post-nav older">← Older post</a>
+  
+</article>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 RMAA Holdings — CEO Blog. Built with Hugo.</p>
+    </div>
+  </footer>
+</body>
+</html>
